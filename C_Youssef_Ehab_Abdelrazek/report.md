@@ -82,6 +82,6 @@ From the main project folder:
 
 ```
 python -m pip install numpy matplotlib pytest
-python C_Youssef/least_squares.py
-python -m pytest C_Youssef
+python C_Youssef_Ehab_Abdelrazek/least_squares.py
+python -m pytest C_Youssef_Ehab_Abdelrazek
 ```
