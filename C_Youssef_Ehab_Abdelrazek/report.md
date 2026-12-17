@@ -1,6 +1,6 @@
 # Least Squares and Trend Analysis - Task C
 
-**Student Name:** Youssef Ehab ElKalla
+**Student Name:** Youssef Ehab Abdelrazek
 
 ## 1. Question
 
