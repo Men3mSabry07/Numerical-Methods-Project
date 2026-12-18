@@ -1,0 +1,9 @@
+case,method,tol,start,root,iterations,residual,error,converged
+temperature reaches 20 C (hours),bisection,0.001,"[9, 10]",9.748046875,9,0.000354,0.000207,True
+temperature reaches 20 C (hours),newton,0.001,x0=9,9.747956921,2,0.000508,0.000297,True
+temperature reaches 20 C (hours),bisection,1e-06,"[9, 10]",9.748253822,20,9.16e-08,5.35e-08,True
+temperature reaches 20 C (hours),newton,1e-06,x0=9,9.748253865,3,1.83e-08,1.07e-08,True
+temperature reaches 20 C (hours),bisection,1e-09,"[9, 10]",9.748253876,29,8.4e-10,4.91e-10,True
+temperature reaches 20 C (hours),newton,1e-09,x0=9,9.748253876,4,0,3.91e-13,True
+check: x^2 - 2 = 0,bisection,1e-06,"[1, 2]",1.414214134,20,1.62e-06,5.72e-07,True
+check: x^2 - 2 = 0,newton,1e-06,x0=1.5,1.414213562,3,4.51e-12,1.59e-12,True
