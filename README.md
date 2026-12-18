@@ -16,7 +16,6 @@ Build a simple, executable numerical-methods pipeline that transforms raw weathe
 
 | Member | Folder / Files | Responsibility |
 |---|---|---|
-| **H — Abdelmenem Sabry Abdelaty** | Project root (`main.py`, `test_main.py`) | Project integration, pipeline implementation, and integration testing |
 | A — Abdullah | `A_Abdullah/` | Data documentation and error analysis |
 | B — Mohamed Khaled | `B_Mohamed_Khaled/` | Linear interpolation |
 | C — Youssef Ehab Abdelrazek | `C_Youssef/` | Least-squares line fitting |
@@ -24,7 +23,7 @@ Build a simple, executable numerical-methods pipeline that transforms raw weathe
 | E — Madonna Ashraf | `E_Madonna/` | Numerical integration |
 | F — Radwa | `F_Radwa/` | Root finding for the temperature threshold |
 | G — Renad | `G_Renad/` | Euler and RK4 ODE solvers |
-
+| H — Abdelmenem Sabry Abdelaty | Project root (`main.py`, `test_main.py`) | Project integration, pipeline implementation, and integration testing |
 ## Dataset
 
 - **Source:** [Open-Meteo Archive API](https://archive-api.open-meteo.com), a free weather API that does not require an API key.
