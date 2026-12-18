@@ -5,9 +5,6 @@ import numbers
 from pathlib import Path
 
 
-# ==========================================
-# 1. Input Validation
-# ==========================================
 
 def _validate_data(x, y):
     x, y = list(x), list(y)
@@ -24,9 +21,6 @@ def _validate_data(x, y):
 
     return x, y
 
-# ==========================================
-# 2. Composite Trapezoidal Rule
-# ==========================================
 
 def trapz(x, y):
     x, y = _validate_data(x, y)
@@ -39,9 +33,6 @@ def trapz(x, y):
         total += area
     return total
 
-# ==========================================
-# 3. Simpson's 1/3 Rule
-# ==========================================
 
 def simpson(x, y):
 
@@ -57,7 +48,6 @@ def simpson(x, y):
 
     h = x[1] - x[0]
 
-    # Check equal spacing
     for i in range(1, n):
 
         current_h = x[i + 1] - x[i]
@@ -66,7 +56,6 @@ def simpson(x, y):
             current_h, h, rel_tol=1e-9, abs_tol=1e-12):
             raise ValueError("x values must be equally spaced")
 
-    # Apply Simpson's 1/3 Rule
     total = y[0] + y[-1]
 
     for i in range(1, n):
@@ -78,9 +67,6 @@ def simpson(x, y):
 
     return (h / 3) * total
 
-# ==========================================
-# 4. Simpson + Final Trapezoid
-# ==========================================
 def simpson_with_final_trapezoid(x, y):
 
     x, y = _validate_data(x, y)
@@ -90,25 +76,19 @@ def simpson_with_final_trapezoid(x, y):
     if n < 2:
         raise ValueError("At least 2 intervals are required")
 
-    # If intervals are even, use Simpson directly
     if n % 2 == 0:
         return simpson(x, y)
 
-    # Simpson on the first even number of intervals
     result = simpson(x[:-1], y[:-1])
 
-    # Trapezoidal on the final interval
     result += trapz(x[-2:], y[-2:])
 
     return result
 
-# ==========================================
-# 5. Read Dataset
-# ==========================================
 
 def load_data():
 
-    data_path = Path(__file__).resolve().parent / "data.csv"
+    data_path = Path(__file__).resolve().parent.parent / "data.csv"
 
     x = []
     y = []
@@ -123,9 +103,6 @@ def load_data():
 
     return x, y
 
-# ==========================================
-# 6. Main Integration Calculations
-# ==========================================
 
 def main():
 
@@ -137,7 +114,6 @@ def main():
 
     difference = abs(trapezoidal_result - hybrid_result)
 
-    # Error estimation on the common interval [0, 352]
 
     x_h1 = x[:353]
     y_h1 = y[:353]
@@ -150,7 +126,6 @@ def main():
 
     error_estimate = abs(trapezoidal_h1 - trapezoidal_h2) / 3
 
-    # Display results
 
     print("===== Numerical Integration Results =====")
 
@@ -163,7 +138,6 @@ def main():
     print("Trapezoidal Error Estimate (h=1, h=2):",
           error_estimate, "°C.h")
 
-    # Save results
 
     output_path = Path(__file__).resolve().parent / "integration_results.csv"
 

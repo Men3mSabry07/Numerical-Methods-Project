@@ -2,7 +2,6 @@
 import math
 
 
-# Model parameters fitted from the actual temperature dataset
 T0 = 16.7
 A = -0.01709431
 B = -3.39222281
@@ -11,7 +10,6 @@ C = -2.37893439
 W = math.pi / 12
 
 
-# Differential equation: dT/dt = f(t, T)
 def temperature_rate(t, T):
     return (
         A
@@ -20,7 +18,6 @@ def temperature_rate(t, T):
     )
 
 
-# Exact solution of the fitted differential equation
 def exact_temperature(t):
     return (
         T0
@@ -30,7 +27,6 @@ def exact_temperature(t):
     )
 
 
-# Euler Method
 def solve_euler(f, t0, y0, t_end, h):
     t_values = [t0]
     y_values = [y0]
@@ -50,7 +46,6 @@ def solve_euler(f, t0, y0, t_end, h):
     return t_values, y_values
 
 
-# Runge-Kutta 4th Order Method
 def solve_rk4(f, t0, y0, t_end, h):
     t_values = [t0]
     y_values = [y0]

@@ -10,7 +10,6 @@ def fit_line(x, y):
     x = np.asarray(x, dtype=float)
     y = np.asarray(y, dtype=float)
 
-    # Check the inputs
     if x.ndim != 1 or x.shape != y.shape:
         raise ValueError("x and y must be lists of the same length")
     if len(x) < 2:
@@ -20,7 +19,6 @@ def fit_line(x, y):
     if np.all(x == x[0]):
         raise ValueError("all x values are equal: the slope is undefined")
 
-    # Least squares formulas
     dx = x - x.mean()
     dy = y - y.mean()
     a = np.sum(dx * dy) / np.sum(dx ** 2)
@@ -39,13 +37,11 @@ def main():
 
     here = Path(__file__).resolve().parent
 
-    # Read the shared dataset
     with open(here.parent / "data.csv", newline="") as file:
         rows = list(csv.DictReader(file))
     t = np.array([float(row["t_hours"]) for row in rows])
     temp = np.array([float(row["temperature_c"]) for row in rows])
 
-    # Fit the line
     fit = fit_line(t, temp)
     a, b, sse = fit["a"], fit["b"], fit["sse"]
     rmse = np.sqrt(sse / len(t))
@@ -57,20 +53,17 @@ def main():
     print(f"RMSE        = {rmse:.2f} C")
     print(f"R^2         = {r2:.3f}")
 
-    # Check: fit the 15 daily averages, which removes the day/night cycle
     daily = temp.reshape(-1, 24).mean(axis=1)
     daily_fit = fit_line(np.arange(len(daily)), daily)
     daily_r2 = 1 - daily_fit["sse"] / np.sum((daily - daily.mean()) ** 2)
     print(f"Daily averages: slope = {daily_fit['a']:.3f} C/day, R^2 = {daily_r2:.3f}")
 
-    # Save the results
     with open(here / "regression_results.csv", "w", newline="") as file:
         writer = csv.writer(file)
         writer.writerow(["t_hours", "temperature_c", "predicted_c", "residual_c"])
         for ti, yi, pi, ri in zip(t, temp, fit["predicted"], fit["residuals"]):
             writer.writerow([ti, yi, f"{pi:.4f}", f"{ri:.4f}"])
 
-    # Plot the data and the trend line
     plt.figure(figsize=(10, 5))
     plt.scatter(t, temp, s=14, color="#257de0", label="Hourly readings")
     plt.plot(t, fit["predicted"], color="#f47230", linewidth=2.5,

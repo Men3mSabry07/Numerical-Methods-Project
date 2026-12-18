@@ -12,7 +12,7 @@ Works on scalars and on NumPy arrays (one decision per reading).
 """
 import numpy as np
 
-_EPS = 1e-12  # floating-point slack so a reading exactly on the limit is accepted
+_EPS = 1e-12
 
 
 def error_report(measured, true, tolerance_pct=5.0):
@@ -43,7 +43,7 @@ def error_report(measured, true, tolerance_pct=5.0):
     pct_err = rel_err * 100.0
     accepted = pct_err <= tolerance_pct + _EPS
 
-    if abs_err.ndim == 0:  # scalar in -> plain Python types out
+    if abs_err.ndim == 0:
         return {
             "abs_error": float(abs_err),
             "rel_error": float(rel_err),
@@ -60,10 +60,8 @@ def error_report(measured, true, tolerance_pct=5.0):
     }
 
 
-# The project brief calls this function report_error; keep both names working.
 report_error = error_report
 
 
 if __name__ == "__main__":
-    # Team case 1 from the brief: reading with 4% error, allowed tolerance 5%.
     print(error_report(measured=20.8, true=20.0, tolerance_pct=5.0))
