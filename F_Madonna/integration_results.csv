@@ -1,0 +1,5 @@
+Method,Interval_Start,Interval_End,Number_of_Readings,Number_of_Intervals,Accumulated_Temperature_C_h
+Trapezoidal,0.0,359.0,360,359,5645.6500000000015
+Simpson + Final Trapezoid,0.0,359.0,360,359,5640.816666666661
+Absolute Difference,0.0,359.0,360,359,4.833333333340306
+"Trapezoidal Error Estimate (h=1, h=2)",0.0,352.0,353,352,4.616666666666181
