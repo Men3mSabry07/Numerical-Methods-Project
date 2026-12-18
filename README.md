@@ -284,9 +284,3 @@ This executes the individual test files for the seven numerical methods, along w
 - Simpson's rule requires equally spaced points and an even number of intervals. The hybrid method handles the final odd interval using the trapezoidal rule, retaining its associated approximation error.
 - ODE errors are measured against the exact solution of the fitted model, not against physical ground truth. Simulation outside the observed 0–359 hour range is unvalidated extrapolation.
 - The original data-preparation script is absent, so the documented cleaning process cannot be fully reproduced from this repository alone.
-
-## AI Assistance Disclosure
-
-An AI coding assistant was used to support the final project integration, including creating `main.py` and `test_main.py`, removing code comments, preparing this README and `requirements.txt`, checking the repository structure, and running verification.
-
-The team members' numerical-method implementations, datasets, reports, and existing tests were preserved and used as the basis for the integrated project.
